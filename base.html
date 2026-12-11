@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cabinet médical{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 960px; margin: 0 auto; padding: 1rem; }
+        nav a { margin-right: 1rem; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+        th { background: #f2f2f2; }
+        .inline { display: inline; }
+        .errorlist { color: #b00; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'liste_medecins' %}">Médecins</a>
+        <a href="{% url 'liste_patients' %}">Patients</a>
+        <a href="{% url 'liste_rdv' %}">Rendez-vous</a>
+        <a href="{% url 'admin:index' %}">Administration</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
